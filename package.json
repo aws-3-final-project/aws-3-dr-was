@@ -1,0 +1,25 @@
+{
+  "name": "aws-3-dr-was",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VitaPet DR 운영 대시보드 API",
+  "type": "commonjs",
+  "main": "dist/Start.cjs",
+  "engines": {
+    "node": "22.16.0",
+    "npm": "10.9.2"
+  },
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "dev": "node --watch --env-file=.env Start.cjs",
+    "build": "esbuild Start.cjs --bundle --platform=node --target=node22.16 --format=cjs --sourcemap --outfile=dist/Start.cjs",
+    "start": "node dist/Start.cjs",
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

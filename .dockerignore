@@ -1,0 +1,10 @@
+*
+!package.json
+!package-lock.json
+!.npmrc
+!Start.cjs
+!config
+!core
+!services
+!failover
+!database
