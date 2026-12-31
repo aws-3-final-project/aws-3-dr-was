@@ -24,16 +24,16 @@ class App {
     this.app.disable('x-powered-by')
     this.app.set('trust proxy', this.config.server.trust_proxy)
     this.app.use('/health', new HealthRoutes().router)
-    this.app.use('/api', (req, res, next) => {
+    this.app.use('/drapi', (req, res, next) => {
       res.set('Cache-Control', 'no-store')
       next()
     })
-    this.app.use('/api', this.csrf_helper.verify.bind(this.csrf_helper))
+    this.app.use('/drapi', this.csrf_helper.verify.bind(this.csrf_helper))
   }
 
   _setup_routes() {
-    this.app.use('/api/auth', new AuthRoutes(this.csrf_helper).router)
-    this.app.use('/api/dr', new DrRoutes(this.controller).router)
+    this.app.use('/drapi/auth', new AuthRoutes(this.csrf_helper).router)
+    this.app.use('/drapi/dr', new DrRoutes(this.controller).router)
   }
 
   _setup_error_handlers() {
